@@ -1,0 +1,57 @@
+services:
+  ml-service:
+    build:
+      context: ./ml-service
+      dockerfile: Dockerfile
+    container_name: willai-ml-service
+    restart: unless-stopped
+    environment:
+      ML_SERVICE_HOST: 0.0.0.0
+      ML_SERVICE_PORT: 8001
+    ports:
+      - "${ML_SERVICE_PORT:-8001}:8001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - willai-net
+
+  laravel:
+    build:
+      context: ./laravel-mvp
+      dockerfile: Dockerfile
+    container_name: willai-laravel
+    restart: unless-stopped
+    env_file:
+      - ./laravel-mvp/.env
+    environment:
+      APP_URL: http://localhost:${LARAVEL_PORT:-8000}
+      DB_HOST: ${DOCKER_DB_HOST:-host.docker.internal}
+      ML_SERVICE_URL: http://ml-service:8001
+    ports:
+      - "${LARAVEL_PORT:-8000}:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - laravel-storage:/var/www/html/storage/app/public
+    depends_on:
+      ml-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8080/up') === false ? 1 : 0);"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - willai-net
+
+volumes:
+  laravel-storage:
+
+networks:
+  willai-net:
+    driver: bridge

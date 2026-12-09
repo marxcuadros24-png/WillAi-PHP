@@ -178,6 +178,44 @@
     </div>
 </section>
 
+<section class="portal-section" aria-labelledby="app-movil-heading">
+    <div class="card app-video-showcase">
+        <div class="app-video-copy">
+            <span class="badge badge-alto" style="align-self: flex-start;">Aplicativo Móvil</span>
+            <h2 id="app-movil-heading" class="section-heading" style="margin-block-start: 0.35rem;">
+                WillAI en tu celular para reportes en campo
+            </h2>
+            <p class="section-desc" style="margin-block-end: 0.75rem;">
+                Mira cómo funciona la aplicación móvil de WillAI para que vigías comunitarios y brigadas reciban alertas tempranas, consulten el riesgo en Parinacochas y envíen reportes georreferenciados desde cualquier comunidad.
+            </p>
+            <ul class="app-video-list">
+                <li>Registro rápido de focos de humo o fuego con ubicación GPS.</li>
+                <li>Alertas tempranas bilingües (Español y Quechua) en tiempo real.</li>
+                <li>Integración directa con el Centro de Mando COEL y el mapa táctico.</li>
+            </ul>
+            <div class="row-actions" style="margin-block-start: 0.5rem;">
+                <a href="{{ route('reportes.create') }}" class="btn btn-primary">Reportar desde la Web</a>
+                <a href="{{ route('dashboard') }}" class="btn btn-secondary">Ver Mapa Táctico</a>
+            </div>
+        </div>
+
+        <div class="app-video-frame">
+            <video
+                class="app-video-player"
+                controls
+                playsinline
+                preload="metadata"
+                poster="{{ asset('images/hero_andean_landscape.jpg') }}"
+                aria-label="Video demostrativo del aplicativo móvil WillAI"
+            >
+                <source src="{{ asset('images/videodeaplicativomovil.mp4') }}" type="video/mp4">
+                Tu navegador no soporta la reproducción de video HTML5.
+                <a href="{{ asset('images/videodeaplicativomovil.mp4') }}">Descargar video</a>.
+            </video>
+        </div>
+    </div>
+</section>
+
 <section class="cta-strip" aria-label="Participación ciudadana">
     <div>
         <h2 style="margin:0; font-size:1.2rem;">¿Observas humo o fuego en tu comunidad?</h2>

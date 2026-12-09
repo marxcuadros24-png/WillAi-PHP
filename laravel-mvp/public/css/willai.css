@@ -728,6 +728,54 @@ textarea {
   border: 1px solid #fed7aa;
 }
 
+.app-video-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  padding: clamp(1.15rem, 2.5vw, 1.75rem);
+}
+
+.app-video-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.app-video-list {
+  margin: 0 0 0.5rem;
+  padding-inline-start: 1.15rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.app-video-frame {
+  background: #0f172a;
+  border-radius: var(--radius-md);
+  border: 1px solid #1e293b;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-video-player {
+  width: 100%;
+  max-block-size: 520px;
+  display: block;
+  object-fit: contain;
+  background: #0f172a;
+}
+
+@media (max-width: 860px) {
+  .app-video-showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .cta-strip {
   background: #111827;
   color: #f8fafc;
